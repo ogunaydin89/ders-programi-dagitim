@@ -96,7 +96,7 @@ def test_solve_page_end_to_end(win, app):
 
 def test_guided_move_and_refusal(win, app, monkeypatch):
     p = load_benchmark("strict")
-    r = solve(p, SolveOptions(time_limit=30, seed=2))
+    r = solve(p, SolveOptions(time_limit=120, seed=2, first_solution_only=True))
     win.state.apply(replace(p, placements=r.placements))
     page = win.widgets["Program"]
     page.show_view("class", p.classes[0].id)
@@ -124,9 +124,21 @@ def test_guided_move_and_refusal(win, app, monkeypatch):
         assert page.view.currentData()[1] == p.classes[0].id            # the view stays on the class
 
 
+def test_move_block_refuses_swap_with_same_lesson():
+    """Two blocks of one lesson swapping places changes nothing; it must not be offered as a valid move."""
+    from dersprogrami.model import Placement
+    a = Placement("L1", 1, 1, 2)
+    b = Placement("L1", 2, 5, 2)
+    c = Placement("L2", 3, 1, 2)
+    blocks = [a, b, c]
+    assert timetable_page.move_block(blocks, a, 2, 5, blocks) is None
+    swapped = timetable_page.move_block(blocks, a, 3, 1, blocks)
+    assert swapped is not None and set(swapped) != set(blocks)
+
+
 def test_print_page_exports(win, tmp_path, monkeypatch):
     p = load_benchmark("strict")
-    r = solve(p, SolveOptions(time_limit=30, seed=2))
+    r = solve(p, SolveOptions(time_limit=120, seed=2, first_solution_only=True))
     win.state.apply(replace(p, placements=r.placements))
     page = win.widgets["Yazdır"]
     page.folder.setText(str(tmp_path / "pdf"))

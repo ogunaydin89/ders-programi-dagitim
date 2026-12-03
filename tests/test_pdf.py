@@ -11,7 +11,7 @@ from helpers import load_benchmark
 @pytest.fixture(scope="module")
 def solved():
     p = load_benchmark("strict")
-    r = solve(p, SolveOptions(time_limit=30, seed=3))
+    r = solve(p, SolveOptions(time_limit=120, seed=3, first_solution_only=True))
     return replace(p, placements=r.placements, valid_from="01.10.2026")
 
 

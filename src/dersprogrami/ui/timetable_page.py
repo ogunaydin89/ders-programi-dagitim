@@ -19,7 +19,8 @@ WHITE = QColor("#ffffff")
 
 def move_block(placements, block, day, start, class_blocks):
     """New placements with `block` moved to (day, start); an equal-length block there is swapped back.
-    Returns None if the move is not a simple move/swap."""
+    Returns None if the move is not a simple move/swap, or if it would change nothing (swapping two
+    blocks of the same lesson)."""
     if (day, start) == (block.day, block.start):
         return None
     target = [b for b in class_blocks if b.day == day and not (b.start + b.length <= start or
@@ -31,7 +32,7 @@ def move_block(placements, block, day, start, class_blocks):
         return tuple(others) + (moved,)
     if len(target) == 1 and target[0].length == block.length and target[0].start == start:
         other = target[0]
-        if other.locked:
+        if other.locked or other.lesson == block.lesson:
             return None
         rest = [x for x in placements if x not in (block, other)]
         return tuple(rest) + (moved, replace(other, day=block.day, start=block.start))

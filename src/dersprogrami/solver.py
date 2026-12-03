@@ -26,6 +26,7 @@ class SolveOptions:
     seed: int = 0
     minimal_change: bool = False          # keep unlocked existing placements where possible
     alternatives: int = 3                 # how many of the last improving solutions to keep
+    first_solution_only: bool = False     # stop at the first valid timetable (tests); the app never sets it
     stop_event: object = None             # threading/multiprocessing Event: stop and keep the best
     on_progress: object = None            # callable(elapsed, objective, bound, solutions)
 
@@ -420,6 +421,7 @@ def solve(project: Project, options: SolveOptions | None = None) -> SolveResult:
     solver.parameters.num_workers = o.workers or os.cpu_count() or 8
     solver.parameters.random_seed = o.seed
     solver.parameters.linearization_level = 2      # measured: much faster first timetables on tight schools
+    solver.parameters.stop_after_first_solution = o.first_solution_only
     t0 = time.time()
     cb = _Callback(b, o, t0)
     stopped = threading.Event()

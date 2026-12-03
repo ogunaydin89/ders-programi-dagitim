@@ -48,6 +48,13 @@ Command line (optional): `python -m dersprogrami solve okul.json --time 180`, `p
 libraries, solves the benchmark school, verifies the result and writes the PDFs. It takes about a minute and ends with
 *"her şey çalışıyor."* when everything works.
 
+### Moving from Alfabe Progmatic
+
+`python tools/import_progmatic.py PROJECT.json C:\alfabe\Progmatic\Program1` copies the timetable in use from
+Progmatic's `TEACHER.PRG`/`CLSS.PRG`/`LESSON.PRG` into an existing project, unchanged and locked (teachers, hours and
+block formats are taken from Progmatic). It only reports until you add `--write`, and it stops instead of guessing
+when a teacher, class or lesson cannot be matched.
+
 ## Kısa kullanım (Türkçe)
 
 1. **Okul:** okul adını ve okul türlerini sınıf aralıklarıyla girin (karma okullarda birden fazla satır).

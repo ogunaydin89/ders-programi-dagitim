@@ -47,7 +47,7 @@ def test_conflict_between_two_teachers_is_found():
 
 def test_runner_solves_in_separate_process():
     p = load_benchmark("strict")
-    job = SolverProcess(p, time_limit=45)
+    job = SolverProcess(p, time_limit=120, first_solution_only=True)
     job.start()
     r = job.wait()
     assert job.error is None and r.placements and check(p, r.placements) == []
